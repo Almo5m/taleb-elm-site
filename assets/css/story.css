@@ -72,7 +72,6 @@
 }
 
 /* بدل رسالة "مفيش تقييمات" (دليل عكسي)، القسم بيفضل فيه دعوة المشاركة بس */
-#reviewsEmpty{ display:none !important }
 
 /* توقيع AL-MO من غير خلفية: نسخة بالكحلي للوضع الفاتح، والأصلية (بيضا) للداكن */
 .foot-sign{ display:flex; width:max-content; margin:26px auto 0; padding:6px }

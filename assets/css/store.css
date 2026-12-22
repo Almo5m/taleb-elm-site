@@ -55,10 +55,7 @@
 .bar{ flex:1; height:8px; border-radius:99px; background:var(--line); overflow:hidden }
 .bar i{ display:block; height:100%; background:var(--mint); border-radius:99px }
 
-.reviews-list{ flex-direction:column; overflow:visible; gap:12px; padding:0; margin:0 0 20px }
-.reviews-list .review-card{ width:100%; max-width:none; flex:none }
 .reviews-empty{ color:var(--ink-soft); font-size:14px }
-#reviews .review-form-card{ max-width:none }
 
 .dev-quote{ padding:22px; border:1px solid var(--line); border-radius:var(--r-md); background:var(--surface) }
 .dev-quote p{ font-size:15px; color:var(--ink); line-height:1.9 }
@@ -103,4 +100,34 @@ a.info-row:hover b{ color:var(--mint-dark) }
   .lb-prev{ inset-inline-end:calc(50% + 12px) }
   .lb-next{ inset-inline-start:calc(50% + 12px) }
   #lightbox img{ max-height:76vh; max-width:92vw }
+}
+
+/* التقييمات: صف أفقي مختصر، والباقي في نافذة */
+.safety-more{ margin-top:12px; font-size:13px }
+.safety-more a{ color:var(--mint-dark); text-decoration:underline }
+.reviews-peek{ display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; padding:2px 0 12px }
+.reviews-peek:empty{ display:none }
+.reviews-peek .review-card{ flex:0 0 min(78%, 300px); scroll-snap-align:start; min-width:0 }
+.reviews-peek .review-card p{ display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden }
+.review-card p{ overflow-wrap:anywhere }
+.reviews-actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:6px }
+.reviews-actions .btn{ flex:1 1 150px; justify-content:center; min-height:44px }
+.reviews-actions [hidden], #moreReviewsBtn[hidden]{ display:none }
+.sheet{ width:min(560px, 100%); max-width:100%; max-height:85vh; max-height:85dvh; margin:auto; padding:0; border:1px solid var(--line); border-radius:20px; background:var(--surface); color:var(--ink) }
+.sheet[open]{ display:flex; flex-direction:column }
+.sheet::backdrop{ background:rgba(8,12,24,.6) }
+.sheet-head{ display:flex; align-items:center; justify-content:space-between; padding:12px 18px; border-bottom:1px solid var(--line) }
+.sheet-head h3{ font-family:var(--font-d); font-size:17px; color:var(--navy) }
+.sheet-close{ width:44px; height:44px; display:grid; place-items:center; background:none; border:0; color:var(--ink-soft) }
+.sheet-close svg{ width:20px; height:20px }
+.sheet-filters{ display:flex; flex-shrink:0; gap:8px; overflow-x:auto; padding:12px 18px 4px }
+.sheet-filters button{ flex:none; min-height:36px; padding:0 14px; border:1px solid var(--line); border-radius:99px; background:none; color:var(--ink-soft); font:inherit; font-size:13px }
+.sheet-filters button[aria-pressed="true"]{ background:var(--mint-pale); border-color:var(--mint); color:var(--mint-dark) }
+.sheet-body{ overflow-y:auto; overscroll-behavior:contain; padding:14px 18px 22px }
+#allReviewsList .review-card{ width:100%; max-width:none; margin-bottom:10px }
+#allReviewsStatus:empty{ display:none }
+#moreReviewsBtn{ width:100%; justify-content:center }
+.sheet-note{ color:var(--ink-soft); font-size:13px; margin-bottom:18px }
+@media (max-width:600px){
+  .sheet{ width:100%; margin:auto 0 0; border-radius:20px 20px 0 0; border-width:1px 0 0 }
 }

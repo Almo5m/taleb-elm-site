@@ -201,14 +201,15 @@
     <p class="blk-sub">بصراحة ووضوح: بياناتك فين بالظبط؟</p>
     <div class="safety">
       <div class="safety-card">
-        <h3><svg viewBox="0 0 24 24" class="icon"><use href="#i-device"/></svg> على جهازك بس</h3>
-        <ul><li>موادك ودروسك وملخصاتك</li><li>جدول مذاكرتك ومواعيدك</li><li>جلسات المذاكرة وإنجازاتك</li><li>ملاحظاتك الشخصية</li></ul>
+        <h3><svg viewBox="0 0 24 24" class="icon"><use href="#i-device"/></svg> من غير حساب (ضيف)</h3>
+        <ul><li>نظامك وصفك وتقدمك الدراسي على جهازك بس</li><li>مفيش رفع للسيرفر، ما عدا تقارير أعطال مجهولة</li></ul>
       </div>
       <div class="safety-card">
-        <h3><svg viewBox="0 0 24 24" class="icon"><use href="#i-cloud"/></svg> محتاج اتصال بالسيرفر</h3>
-        <ul><li>تسجيل الدخول لحسابك</li><li>منتدى الطلاب: أسئلتك وردودك</li></ul>
+        <h3><svg viewBox="0 0 24 24" class="icon"><use href="#i-cloud"/></svg> لو عملت حساب</h3>
+        <ul><li>بيانات حسابك ودراستك وصورتك (لو ضفتها)</li><li>المحتوى اللي بتضيفه: مواد ودروس وملاحظات وجلسات</li><li>إحصائياتك، وبتظهر مع اسمك في لوحة المتصدرين</li><li>أسئلتك لبو (بتتمسح بعد 60 يوم) ومشاركاتك في المنتدى</li><li>رمز الإشعارات وبيانات تقنية بسيطة عن جهازك</li></ul>
       </div>
     </div>
+    <p class="safety-more"><a href="privacy/">التفاصيل كاملة في سياسة الخصوصية</a></p>
   </section>
 
   <section id="reviews" class="blk">
@@ -222,36 +223,11 @@
       <div class="rating-bars" id="ratingBars"></div>
     </div>
 
-    <div class="reviews-track reviews-list" id="reviewsTrack">
-      <p class="reviews-empty" id="reviewsEmpty">لسه مفيش تقييمات. كن أول واحد يشارك رأيه!</p>
-    </div>
-
-    <div class="review-form-card card">
-      <h3>قيّم التطبيق</h3>
-      <p>تقييمك بيظهر للطلاب التانيين بعد مراجعة بسيطة.</p>
-      <form id="reviewForm">
-        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off">
-        <div class="review-form-row">
-          <label>تقييمك</label>
-          <div class="star-picker" id="starPicker">
-            <button type="button" data-star="5" aria-label="5 نجوم"><svg viewBox="0 0 24 24" class="icon" style="fill:currentColor"><use href="#i-star"/></svg></button>
-            <button type="button" data-star="4" aria-label="4 نجوم"><svg viewBox="0 0 24 24" class="icon" style="fill:currentColor"><use href="#i-star"/></svg></button>
-            <button type="button" data-star="3" aria-label="3 نجوم"><svg viewBox="0 0 24 24" class="icon" style="fill:currentColor"><use href="#i-star"/></svg></button>
-            <button type="button" data-star="2" aria-label="نجمتين"><svg viewBox="0 0 24 24" class="icon" style="fill:currentColor"><use href="#i-star"/></svg></button>
-            <button type="button" data-star="1" aria-label="نجمة واحدة"><svg viewBox="0 0 24 24" class="icon" style="fill:currentColor"><use href="#i-star"/></svg></button>
-          </div>
-        </div>
-        <div class="review-form-row">
-          <label for="reviewName">اسمك</label>
-          <input type="text" id="reviewName" maxlength="60" placeholder="اسمك اللي هيظهر مع التقييم" required>
-        </div>
-        <div class="review-form-row">
-          <label for="reviewComment">تعليقك (اختياري)</label>
-          <textarea id="reviewComment" maxlength="500" rows="3" placeholder="إيه اللي عجبك أو ممكن نحسّنه؟"></textarea>
-        </div>
-        <button type="submit" class="btn btn-mint" id="reviewSubmitBtn" style="width:100%;justify-content:center"><span id="reviewSubmitText">إرسال التقييم</span></button>
-        <div class="review-form-status" id="reviewStatus"></div>
-      </form>
+    <div class="reviews-peek" id="reviewsTrack"></div>
+    <p class="reviews-empty" id="reviewsEmpty" hidden></p>
+    <div class="reviews-actions">
+      <button type="button" class="btn btn-ghost" id="allReviewsBtn" hidden>كل التقييمات</button>
+      <button type="button" class="btn btn-mint" id="writeReviewBtn"><span>اكتب تقييم</span></button>
     </div>
   </section>
 
@@ -298,7 +274,7 @@
 
       <div class="notice-reassure">
         <svg viewBox="0 0 24 24" class="icon"><use href="#i-check"/></svg>
-        <span>الرسالة دي ملهاش علاقة ببياناتك. مذاكرتك على جهازك، والتفاصيل في <a href="#data-safety">أمان البيانات</a>.</span>
+        <span>الرسالة دي ملهاش علاقة ببياناتك. تفاصيل البيانات في <a href="#data-safety">أمان البيانات</a>.</span>
       </div>
 
       <div class="notice-cta">
@@ -355,6 +331,53 @@
 </section>
 
 </main>
+
+<dialog class="sheet" id="allReviews" aria-labelledby="allReviewsTitle">
+  <div class="sheet-head"><h3 id="allReviewsTitle">كل التقييمات</h3><button type="button" class="sheet-close" data-sheet-close aria-label="إغلاق"><svg viewBox="0 0 24 24" class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-filters" id="reviewFilters">
+    <button type="button" data-filter="0" aria-pressed="true">الكل</button>
+    <button type="button" data-filter="5" aria-pressed="false">5 ★</button>
+    <button type="button" data-filter="4" aria-pressed="false">4 ★</button>
+    <button type="button" data-filter="3" aria-pressed="false">3 ★</button>
+    <button type="button" data-filter="2" aria-pressed="false">2 ★</button>
+    <button type="button" data-filter="1" aria-pressed="false">1 ★</button>
+  </div>
+  <div class="sheet-body">
+    <div id="allReviewsList"></div>
+    <p class="reviews-empty" id="allReviewsStatus" role="status"></p>
+    <button type="button" class="btn btn-ghost" id="moreReviewsBtn" hidden>عرض المزيد</button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="writeReview" aria-labelledby="writeReviewTitle">
+  <div class="sheet-head"><h3 id="writeReviewTitle">قيّم التطبيق</h3><button type="button" class="sheet-close" data-sheet-close aria-label="إغلاق"><svg viewBox="0 0 24 24" class="icon"><use href="#i-close"/></svg></button></div>
+  <div class="sheet-body">
+    <p class="sheet-note">تقييمك بيظهر للطلاب التانيين بعد مراجعة بسيطة.</p>
+      <form id="reviewForm">
+        <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off">
+        <div class="review-form-row">
+          <label>تقييمك</label>
+          <div class="star-picker" id="starPicker">
+            <button type="button" data-star="5" aria-label="5 نجوم"><svg viewBox="0 0 24 24" class="icon" style="fill:currentColor"><use href="#i-star"/></svg></button>
+            <button type="button" data-star="4" aria-label="4 نجوم"><svg viewBox="0 0 24 24" class="icon" style="fill:currentColor"><use href="#i-star"/></svg></button>
+            <button type="button" data-star="3" aria-label="3 نجوم"><svg viewBox="0 0 24 24" class="icon" style="fill:currentColor"><use href="#i-star"/></svg></button>
+            <button type="button" data-star="2" aria-label="نجمتين"><svg viewBox="0 0 24 24" class="icon" style="fill:currentColor"><use href="#i-star"/></svg></button>
+            <button type="button" data-star="1" aria-label="نجمة واحدة"><svg viewBox="0 0 24 24" class="icon" style="fill:currentColor"><use href="#i-star"/></svg></button>
+          </div>
+        </div>
+        <div class="review-form-row">
+          <label for="reviewName">اسمك</label>
+          <input type="text" id="reviewName" maxlength="60" placeholder="اسمك اللي هيظهر مع التقييم" required>
+        </div>
+        <div class="review-form-row">
+          <label for="reviewComment">تعليقك (اختياري)</label>
+          <textarea id="reviewComment" maxlength="500" rows="3" placeholder="إيه اللي عجبك أو ممكن نحسّنه؟"></textarea>
+        </div>
+        <button type="submit" class="btn btn-mint" id="reviewSubmitBtn" style="width:100%;justify-content:center"><span id="reviewSubmitText">إرسال التقييم</span></button>
+        <div class="review-form-status" id="reviewStatus"></div>
+      </form>
+  </div>
+</dialog>
 
 <div id="lightbox" hidden role="dialog" aria-modal="true" aria-label="عرض الصورة">
   <button type="button" class="lb-close" aria-label="إغلاق"><svg viewBox="0 0 24 24" class="icon"><use href="#i-close"/></svg></button>

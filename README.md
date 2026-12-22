@@ -181,7 +181,16 @@ supabase functions deploy review --no-verify-jwt
 - تفاصيل أكتر في `PROJECT_LOG.md`، وأي مشكلة صعبة قابلتها في `PROBLEMS.md`.
 
 ## تركيب الإحصائيات من الأول
-شغّل ملفات `analytics/` بالترتيب ده في SQL Editor: `supabase-setup.sql` ← `supabase-setup-reviews.sql` ← `supabase-setup-verified-reviews.sql` ← `supabase-setup-auth.sql`. قبل الأخير اعمل مستخدم من Authentication → Users، واقفل التسجيل الجديد، وبعدها شغّل السطر المعلّق في آخر الملف بإيميلك. الدخول للوحة بالإيميل والباسورد دول.
+بالترتيب ده بالظبط:
+
+1. في SQL Editor شغّل: `supabase-setup.sql` ← `supabase-setup-reviews.sql` ← `supabase-setup-verified-reviews.sql`.
+2. اعمل مستخدم من Authentication → Users، واقفل التسجيل الجديد.
+3. شغّل `supabase-setup-auth.sql`، وبعده السطر المعلّق في آخره بإيميلك. الدخول للوحة بالإيميل والباسورد دول.
+4. شغّل `supabase-setup-insights.sql` (بيضيف عمود الدولة اللي دالة `track` بتكتب فيه).
+5. حط الأسرار وانشر الدالتين `track` و`review` (قسم "نشر الدالتين" فوق).
+6. شغّل `supabase-setup-edge.sql` في الآخر.
+
+كل الملفات في `analytics/`.
 
 ## ترتيب الصفحة
 الصفحة بشكل متجر تطبيقات، بالترتيب: هيدر التطبيق (الأيقونة والاسم والتقييم وزر التثبيت) ← السكرينات ← عن التطبيق ← ما الجديد ← أمان البيانات ← التقييمات والآراء ← عن المطوّر ← معلومات إضافية (وفيها تحذير التثبيت) ← الدعم. كل قسم `section.blk` بـ id، ولو ضفت قسم جديد انسخ نفس الشكل في `index.html`.
