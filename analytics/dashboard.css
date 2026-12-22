@@ -181,3 +181,11 @@ td.day-cell{text-align:right;font-weight:700;color:var(--navy);font-family:var(-
 }
 
 @media (max-width:560px){ .kpi-grid{ grid-template-columns:1fr 1fr } }
+
+.view-tabs{flex-wrap:wrap}
+.content-form label{display:block;font-size:13px;font-weight:700;margin-bottom:12px}
+.content-form input,.content-form textarea,.del-row textarea,.del-row select,#delFilter{display:block;width:100%;margin-top:6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-weight:400;background:var(--surface);color:inherit}
+#delFilter{width:auto}
+.del-row{padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.del-row b,.del-row small{display:block}
+.del-row textarea{margin-bottom:8px}

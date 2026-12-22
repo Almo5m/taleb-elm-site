@@ -155,7 +155,7 @@
       <li><b id="hdrScore">جديد</b><span id="hdrCount">لسه من غير تقييمات</span></li>
       <li><b>مجاني</b><span>بالكامل</span></li>
       <li><b>أندرويد</b><span>للموبايل</span></li>
-      <li><b>3.0.0</b><span>آخر إصدار</span></li>
+      <li><b data-s="version">3.0.0</b><span>آخر إصدار</span></li>
     </ul>
     <button class="btn btn-mint install-btn" data-download type="button"><span><svg viewBox="0 0 24 24" class="icon" style="width:17px;height:17px"><use href="#i-download"/></svg> تثبيت</span></button>
     <p class="dev-note" hidden><span>التطبيق للأندرويد. افتح الصفحة من موبايلك، أو انسخ الرابط وابعته لنفسك.</span><button type="button">انسخ الرابط</button></p>
@@ -179,7 +179,7 @@
 
   <section id="about" class="blk">
     <h2>عن التطبيق</h2>
-    <p>طالب علم بيرتّب مذاكرتك لثانوية العامة والبكالوريا المصرية، على مقاس صفك وشعبتك أو مسارك. موادك ودروسك وجدولك ومحاضراتك ومؤقت المذاكرة وإنجازاتك ومنتدى لطلاب صفك، كلها في مكان واحد. وبو، المساعد الذكي، جاهز يشرحلك أو يدعمك وقت الضغط.</p>
+    <p data-s="about">طالب علم بيرتّب مذاكرتك لثانوية العامة والبكالوريا المصرية، على مقاس صفك وشعبتك أو مسارك. موادك ودروسك وجدولك ومحاضراتك ومؤقت المذاكرة وإنجازاتك ومنتدى لطلاب صفك، كلها في مكان واحد. وبو، المساعد الذكي، جاهز يشرحلك أو يدعمك وقت الضغط.</p>
     <div class="chips">
       <span>الثانوية العامة · علمي وأدبي</span>
       <span>البكالوريا · المسارات الأربعة</span>
@@ -234,7 +234,7 @@
   <section id="about-dev" class="blk">
     <h2>عن المطوّر</h2>
     <blockquote class="dev-quote">
-      <p>أنا معاذ، صممت طالب علم وأنا لسه طالب زيك. عارف قد إيه صعب إنك تنظم وقتك في السنين دي، عشان كده بنيت التطبيق ده، ولسه بطوّره باستمرار.</p>
+      <p data-s="dev_quote">أنا معاذ، صممت طالب علم وأنا لسه طالب زيك. عارف قد إيه صعب إنك تنظم وقتك في السنين دي، عشان كده بنيت التطبيق ده، ولسه بطوّره باستمرار.</p>
       <footer>AlMo</footer>
     </blockquote>
   </section>
@@ -242,10 +242,10 @@
   <section id="info" class="blk">
     <h2>معلومات إضافية</h2>
     <div class="info-list">
-      <div class="info-row"><span>الإصدار</span><b>3.0.0</b></div>
+      <div class="info-row"><span>الإصدار</span><b data-s="version">3.0.0</b></div>
       <div class="info-row"><span>المطوّر</span><b>AlMo (معاذ)</b></div>
-      <a class="info-row" href="https://whatsapp.com/channel/0029VbDeexfIyPtIvmXFRG2r" target="_blank" rel="noopener"><span>قناة واتساب</span><b>تابع التحديثات</b></a>
-      <a class="info-row" href="https://wa.me/201550036259" target="_blank" rel="noopener"><span>تواصل معنا</span><b>واتساب</b></a>
+      <a class="info-row" data-s-link="channel_url" href="https://whatsapp.com/channel/0029VbDeexfIyPtIvmXFRG2r" target="_blank" rel="noopener"><span>قناة واتساب</span><b>تابع التحديثات</b></a>
+      <a class="info-row" data-s-link="whatsapp" href="https://wa.me/201550036259" target="_blank" rel="noopener"><span>تواصل معنا</span><b>واتساب</b></a>
       <a class="info-row" href="privacy/"><span>سياسة الخصوصية</span><b>اقرأ</b></a>
       <a class="info-row" href="terms/"><span>شروط الاستخدام</span><b>اقرأ</b></a>
       <a class="info-row" href="forum-terms/"><span>شروط المنتدى</span><b>اقرأ</b></a>
@@ -306,8 +306,8 @@
               <div><b>فودافون كاش</b><br><small>تحويل مباشر على الرقم</small></div>
             </div>
             <div class="pay-number">
-              <span dir="ltr">01065631855</span>
-              <button class="copy-btn" data-copy="01065631855" type="button">
+              <span dir="ltr" data-s="vodafone">01065631855</span>
+              <button class="copy-btn" data-copy="01065631855" data-s-copy="vodafone" type="button">
                 <svg viewBox="0 0 24 24" class="icon"><use href="#i-copy"/></svg> نسخ
               </button>
             </div>
@@ -317,13 +317,13 @@
               <span class="ic-round" style="background:var(--teal-pale);color:var(--teal)"><svg viewBox="0 0 24 24" class="icon"><use href="#i-whats"/></svg></span>
               <div><b>تواصل شخصي</b><br><small>لتأكيد الدعم أو أي استفسار</small></div>
             </div>
-            <a href="https://wa.me/201550036259" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="justify-content:center">تواصل على واتساب</a>
+            <a data-s-link="whatsapp" href="https://wa.me/201550036259" target="_blank" rel="noopener" class="btn btn-ghost btn-sm" style="justify-content:center">تواصل على واتساب</a>
           </div>
         </div>
 
         <p class="support-note">
           <svg viewBox="0 0 24 24" class="icon"><use href="#i-bolt"/></svg>
-          لسه مفيش InstaPay متاح حاليًا — <a href="https://wa.me/201550036259" target="_blank" rel="noopener">كلمني على واتساب</a> لو محتاج وسيلة تانية.
+          لسه مفيش InstaPay متاح حاليًا — <a data-s-link="whatsapp" href="https://wa.me/201550036259" target="_blank" rel="noopener">كلمني على واتساب</a> لو محتاج وسيلة تانية.
         </p>
       </div>
     </div>
@@ -422,7 +422,7 @@
     <span class="m-wa-ic"><svg viewBox="0 0 24 24" class="icon"><use href="#i-whats"/></svg></span>
     <h3 id="wa-modal-title">التحميل بدأ 🎉 تابعنا على واتساب</h3>
     <p class="m-desc">انضم لقناة واتساب عشان توصلك كل تحديثات وميزات طالب علم الجديدة أول بأول.</p>
-    <a href="https://whatsapp.com/channel/0029VbDeexfIyPtIvmXFRG2r" target="_blank" rel="noopener" class="btn m-go" style="color:#fff"><span><svg viewBox="0 0 24 24" class="icon" style="width:16px;height:16px"><use href="#i-whats"/></svg> تابع القناة دلوقتي</span></a>
+    <a data-s-link="channel_url" href="https://whatsapp.com/channel/0029VbDeexfIyPtIvmXFRG2r" target="_blank" rel="noopener" class="btn m-go" style="color:#fff"><span><svg viewBox="0 0 24 24" class="icon" style="width:16px;height:16px"><use href="#i-whats"/></svg> تابع القناة دلوقتي</span></a>
     <a href="#" class="m-skip" data-modal-close>مش دلوقتي</a>
   </div>
 </div>
@@ -435,13 +435,13 @@
         <div><b>طالب علم</b><span>رفيقك في رحلة الثانوية العامة والبكالوريا</span></div>
       </div>
       <div class="foot-links">
-        <a href="https://whatsapp.com/channel/0029VbDeexfIyPtIvmXFRG2r" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon"><use href="#i-whats"/></svg> قناة واتساب</a>
-        <a href="https://wa.me/201550036259" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon"><use href="#i-whats"/></svg> تواصل معنا</a>
-        <a href="https://www.facebook.com/profile.php?id=61552026802548" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon"><use href="#i-fb"/></svg> فيسبوك</a>
-        <a href="mailto:moaz2009amen@gmail.com"><svg viewBox="0 0 24 24" class="icon"><use href="#i-mail"/></svg> إيميل</a>
+        <a data-s-link="channel_url" href="https://whatsapp.com/channel/0029VbDeexfIyPtIvmXFRG2r" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon"><use href="#i-whats"/></svg> قناة واتساب</a>
+        <a data-s-link="whatsapp" href="https://wa.me/201550036259" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon"><use href="#i-whats"/></svg> تواصل معنا</a>
+        <a data-s-link="facebook_url" href="https://www.facebook.com/profile.php?id=61552026802548" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" class="icon"><use href="#i-fb"/></svg> فيسبوك</a>
+        <a data-s-link="email" href="mailto:moaz2009amen@gmail.com"><svg viewBox="0 0 24 24" class="icon"><use href="#i-mail"/></svg> إيميل</a>
       </div>
     </div>
-    <nav class="foot-legal" aria-label="صفحات قانونية"><a href="terms/">شروط الاستخدام</a><a href="privacy/">سياسة الخصوصية</a><a href="forum-terms/">شروط المنتدى</a><a href="site-privacy/">خصوصية الموقع</a></nav>
+    <nav class="foot-legal" aria-label="صفحات قانونية"><a href="terms/">شروط الاستخدام</a><a href="privacy/">سياسة الخصوصية</a><a href="forum-terms/">شروط المنتدى</a><a href="site-privacy/">خصوصية الموقع</a><a href="delete-account/">طلب حذف الحساب</a></nav>
     <a class="foot-sign" href="https://www.facebook.com/share/1HvQMbwYYV/" target="_blank" rel="noopener noreferrer" aria-label="AL MO"><img class="logo-on-light" src="assets/brand/almo-logo-light.png" alt="AL MO" width="56" height="56" loading="lazy"><img class="logo-on-dark" src="assets/brand/almo-logo.png" alt="" width="56" height="56" loading="lazy"></a>
     <div class="foot-bottom">© 2026 طالب علم — صُنع بحب لطلاب مصر</div>
   </div>
@@ -454,5 +454,6 @@
 <script src="assets/js/reviews.js"></script>
 <script src="assets/js/ui.js"></script>
 <script src="assets/js/store.js"></script>
+<script src="assets/js/settings.js"></script>
 </body>
 </html>

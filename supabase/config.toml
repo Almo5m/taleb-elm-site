@@ -5,3 +5,6 @@ verify_jwt = false
 
 [functions.review]
 verify_jwt = false
+
+[functions.delete-request]
+verify_jwt = false

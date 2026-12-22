@@ -115,3 +115,8 @@
 - العدد والمتوسط بقوا من كل التقييمات مش آخر 50.
 - "أمان البيانات" اتظبط على سياسة الخصوصية (ضيف / حساب).
 - ترتيب تركيب SQL في README اتكمّل.
+
+## 2026-12-22 — محتوى من اللوحة وطلبات الحذف
+- جدول `site_settings` و`assets/js/settings.js`، وصفحة `delete-account/` ودالة `delete-request` وقسمين في اللوحة (`manage.js`).
+- قفل قراءة `visitor_id` اتضاف لـ `supabase-setup-edge.sql`.
+- `build_legal.py` بقى يكتب `canonical`.

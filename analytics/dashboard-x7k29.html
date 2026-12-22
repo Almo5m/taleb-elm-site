@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://nokgvbmngcgkfjlcmvmd.supabase.co; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://nokgvbmngcgkfjlcmvmd.supabase.co; base-uri 'none'; form-action 'none'">
 <title>لوحة إحصائيات طالب علم</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,6 +46,8 @@
   <div class="view-tabs">
     <button data-view="stats" class="active">📊 الإحصائيات</button>
     <button data-view="reviews">⭐ التقييمات <span class="badge" id="pendingBadge" style="display:none">0</span></button>
+    <button data-view="deletions">طلبات حذف الحسابات <span class="badge" id="delBadge" style="display:none">0</span></button>
+    <button data-view="content">محتوى الموقع</button>
   </div>
 
   <div id="statsView">
@@ -180,6 +182,23 @@
   </div>
   </div>
 
+  <div id="deletionsView" style="display:none">
+    <div class="panel">
+      <div class="panel-head"><h2>طلبات حذف الحسابات</h2>
+        <select id="delFilter"><option value="">كل الحالات</option><option value="new">جديد</option><option value="reviewing">قيد المراجعة</option><option value="done">مكتمل</option><option value="rejected">مرفوض</option></select></div>
+      <p class="panel-note">تغيير الحالة هنا مبيحذفش حاجة. الحذف بتعمله من لوحة التطبيق.</p>
+      <div id="delList"></div>
+    </div>
+  </div>
+
+  <div id="contentView" style="display:none">
+    <form class="panel content-form" id="contentForm"><label>لينك تحميل APK<input name="apk_url"></label><label>رقم الإصدار<input name="version"></label><label>عن التطبيق<textarea name="about" rows="4"></textarea></label><label>كلمة المطوّر<textarea name="dev_quote" rows="4"></textarea></label><label>رقم فودافون كاش<input name="vodafone"></label><label>واتساب التواصل (بكود الدولة)<input name="whatsapp"></label><label>لينك قناة واتساب<input name="channel_url"></label><label>لينك فيسبوك<input name="facebook_url"></label><label>الإيميل<input name="email"></label><label>ما الجديد (# الإصدار | التاريخ، ## عنوان، - بند)<textarea name="updates" rows="14"></textarea></label>
+      <p class="panel-note">الخانة الفاضية بترجّع القيمة المكتوبة في ملفات الموقع.</p>
+      <button class="btn-ghost" type="submit" id="saveBtn" disabled>حفظ التغييرات</button>
+      <span class="panel-note" id="saveStatus" role="status"></span>
+    </form>
+  </div>
+
   <div id="reviewsView" style="display:none">
     <div class="loading-screen" id="reviewsLoading">
       <div class="spinner"></div>
@@ -217,7 +236,9 @@
   </div>
 </div>
 
+<script src="../assets/js/updates.js"></script>
 <script src="insights.js"></script>
 <script src="dashboard.js"></script>
+<script src="manage.js"></script>
 </body>
 </html>

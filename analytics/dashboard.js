@@ -67,6 +67,7 @@ function showDash(){
   var activeRange = document.querySelector('.range-tabs button.active');
   loadStats(parseInt(activeRange.dataset.range, 10));
   loadReviews();
+  if(window.loadManage) loadManage();
 }
 
 /* =====================================================================
@@ -155,6 +156,7 @@ document.body.addEventListener('click', async function(e){
   var btn = e.target.closest('.mini-btn');
   if(!btn) return;
   var row = btn.closest('.review-row');
+  if(!row) return;
   var id = row.dataset.id;
   var action = btn.dataset.action;
   if(!getSession()) return;
@@ -177,8 +179,9 @@ document.querySelectorAll('.view-tabs button').forEach(function(btn){
     document.querySelectorAll('.view-tabs button').forEach(function(b){ b.classList.remove('active'); });
     btn.classList.add('active');
     var view = btn.dataset.view;
-    document.getElementById('statsView').style.display = view === 'stats' ? 'block' : 'none';
-    document.getElementById('reviewsView').style.display = view === 'reviews' ? 'block' : 'none';
+    ['stats', 'reviews', 'deletions', 'content'].forEach(function(v){
+      document.getElementById(v + 'View').style.display = view === v ? 'block' : 'none';
+    });
   });
 });
 
@@ -224,6 +227,7 @@ document.getElementById('refreshBtn').addEventListener('click', function(){
   var activeRange = document.querySelector('.range-tabs button.active');
   loadStats(parseInt(activeRange.dataset.range, 10));
   loadReviews();
+  loadDeletions();
 });
 
 /* تبديل المدى الزمني */
@@ -238,5 +242,4 @@ document.querySelectorAll('.range-tabs button').forEach(function(btn){
 /* نضّف أي باسورد قديم كان متخزّن في المتصفح من النسخة السابقة */
 try{ localStorage.removeItem('ti_dash_pw'); }catch(e){}
 
-/* لو فيه جلسة شغّالة في التاب ده، ادخل على طول */
-if(getSession()) showDash();
+/* الدخول التلقائي في آخر manage.js */

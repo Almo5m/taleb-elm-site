@@ -24,3 +24,7 @@ assert.equal(a, await ipHash('1.2.3.4', 'salt', '2026-10-25'));
 assert.notEqual(a, await ipHash('1.2.3.4', 'salt', '2026-10-26'), 'الملح بيتغيّر كل يوم');
 assert.notEqual(a, await ipHash('1.2.3.5', 'salt', '2026-10-25'));
 console.log('كل الاختبارات نجحت');
+
+const { isEmail } = await import('../supabase/functions/_shared/logic.ts');
+assert.ok(isEmail('a.b@mail.com') && !isEmail('a@b') && !isEmail('a b@c.com') && !isEmail(null));
+console.log('اختبار الإيميل نجح');

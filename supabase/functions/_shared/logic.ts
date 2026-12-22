@@ -51,3 +51,7 @@ export async function ipHash(ip: string, secret: string, day: string): Promise<s
   const digest = await crypto.subtle.digest('SHA-256', enc.encode(`${secret}|${day}|${ip}`));
   return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
+
+export function isEmail(v: unknown): v is string {
+  return typeof v === 'string' && v.length <= 254 && /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]{2,}$/.test(v);
+}

@@ -60,3 +60,9 @@ export async function insertEvent(row: Record<string, unknown>): Promise<boolean
 export async function saveReview(args: Record<string, unknown>): Promise<boolean> {
   return (await rest('rpc/submit_review_verified', args)).ok;
 }
+
+/* 409 = فيه طلب مفتوح لنفس الإيميل؛ بنعتبره نجاح */
+export async function saveDeletion(row: Record<string, unknown>): Promise<boolean> {
+  const res = await rest('deletion_requests', row, 'return=minimal');
+  return res.ok || res.status === 409;
+}

@@ -78,3 +78,7 @@ end;
 $$;
 revoke all on function submit_review_verified(text, int, text, text, boolean) from public, anon, authenticated;
 grant execute on function submit_review_verified(text, int, text, text, boolean) to service_role;
+
+-- 4) معرّف الزائر مايتقريش من بره
+revoke select on site_reviews from anon;
+grant select (id,name,rating,comment,created_at,verified,approved) on site_reviews to anon;

@@ -36,11 +36,11 @@ h1{ font-family:var(--font-d); font-weight:700; font-size:21px; color:var(--navy
 
 .row{ text-align:right; margin-bottom:16px }
 .row label{ display:block; font-size:12.5px; font-weight:600; color:var(--navy); margin-bottom:8px; font-family:var(--font-d) }
-.row input[type=text], .row textarea{
+.row input[type=text], .row input[type=email], .row textarea{
   width:100%; padding:13px 16px; min-height:44px; border-radius:14px; border:1.5px solid var(--line);
   font-family:var(--font-b); font-size:14px; color:var(--ink); transition:border-color .2s; resize:vertical; background:var(--paper);
 }
-.row input[type=text]:focus, .row textarea:focus{ outline:none; border-color:var(--mint); background:var(--surface) }
+.row input[type=text]:focus, .row input[type=email]:focus, .row textarea:focus{ outline:none; border-color:var(--mint); background:var(--surface) }
 .hp-field{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; padding:0 }
 
 .submit-btn{ width:100%; min-height:48px; padding:15px; border-radius:99px; border:0; background:var(--mint); color:#fff; font-family:var(--font-d); font-weight:700; font-size:15px; cursor:pointer; transition:background .2s; margin-top:6px }

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://nokgvbmngcgkfjlcmvmd.supabase.co; base-uri 'none'; form-action 'none'">
+<title>طلب حذف الحساب — طالب علم</title>
+<meta name="description" content="قدّم طلب حذف حسابك في تطبيق طالب علم">
+<link rel="icon" href="../favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="../assets/js/theme.js"></script>
+<link rel="stylesheet" href="../assets/css/rate.css">
+</head>
+<body>
+
+<main class="card" id="formCard">
+  <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" class="i-sun"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2.5M12 19v2.5M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2.5 12H5M19 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg><svg viewBox="0 0 24 24" class="i-moon"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5Z"/></svg></button>
+  <div class="icon-badge"><img src="../assets/app-icon.png" alt="طالب علم"></div>
+  <h1>طلب حذف الحساب</h1>
+  <p class="sub">اكتب الإيميل المسجّل في التطبيق. هنراجع الطلب ونبعتلك على نفس الإيميل نتأكد إنه منك، وبعدها نحذف الحساب يدويًا. الحذف دائم ومش بيترجع فيه.<br>ولو تقدر تدخل التطبيق، تقدر تحذفه بنفسك من «الملف الشخصي».</p>
+  <form id="delForm">
+    <input type="text" name="website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="row"><label for="dEmail">الإيميل المسجّل</label><input type="email" id="dEmail" maxlength="254" dir="ltr" autocomplete="email" required></div>
+    <div class="row"><label for="dReason">سبب الحذف (اختياري)</label><textarea id="dReason" maxlength="1000" rows="3"></textarea></div>
+    <p class="sub">متكتبش كلمة المرور في أي خانة، مش محتاجينها.</p>
+    <button type="submit" class="submit-btn" id="submitBtn">إرسال الطلب</button>
+    <div class="status" id="status" role="alert"></div>
+  </form>
+  <a class="dl-link" href="../privacy/">سياسة الخصوصية</a>
+</main>
+<div class="card" id="thanks" role="status">
+  <h1>طلبك وصل للإدارة</h1>
+  <p class="sub">هنراجعه ونتواصل معاك على الإيميل اللي كتبته. مفيش حاجة بتتحذف قبل المراجعة.</p>
+  <a class="dl-link" href="../">ارجع لموقع طالب علم</a>
+</div>
+<script src="../assets/js/config.js"></script>
+<script src="../assets/js/api.js"></script>
+<script src="../assets/js/delete.js"></script>
+</body>
+</html>
