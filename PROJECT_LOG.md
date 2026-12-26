@@ -120,3 +120,10 @@
 - جدول `site_settings` و`assets/js/settings.js`، وصفحة `delete-account/` ودالة `delete-request` وقسمين في اللوحة (`manage.js`).
 - قفل قراءة `visitor_id` اتضاف لـ `supabase-setup-edge.sql`.
 - `build_legal.py` بقى يكتب `canonical`.
+
+## 2026-12-26 — تنضيف
+- اتمسحت ملفات مش مستخدمة: `demo.js` و`story.js` و`legal.js` و`playstore-page.js`، وسكرينات `lectures` و`forum` و`achievements`.
+- `ui.js`: اتشال كود الظهور مع السكرول والعدادات وزرار الدعم العائم وتمييز التنقل، لأن عناصرهم مش في الصفحة.
+- تصليح «لثانوية العامة» إلى «للثانوية العامة».
+- اتضاف `.gitignore` لفولدر `supabase/.temp`.
+- تحديث `README.md` و`PROBLEMS.md`.
